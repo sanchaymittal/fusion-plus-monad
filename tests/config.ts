@@ -33,16 +33,16 @@ export const config = {
             }
         },
         destination: {
-            chainId: Sdk.NetworkEnum.BINANCE,
-            url: fromEnv.DST_CHAIN_RPC,
-            createFork: fromEnv.DST_CHAIN_CREATE_FORK,
-            limitOrderProtocol: '0x111111125421ca6dc452d289314280a0f8842a65',
+            chainId: Sdk.NetworkEnum.COINBASE, //TODO:Monad Testnet Chain ID: 10143
+            url: 'https://testnet-rpc.monad.xyz',
+            createFork: true,
+            limitOrderProtocol: '0xa31184062Ce11D0dA8551b31142711dDD6123308',
             wrappedNative: '0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c',
-            ownerPrivateKey: '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80',
+            ownerPrivateKey: '0xf0e7e015755f0037a64529f614181973ada3e9f19e2fb545f85a2aa92c0df967',
             tokens: {
                 USDC: {
-                    address: '0x8965349fb649a33a30cbfda057d8ec2c48abe2a2',
-                    donor: '0x4188663a85C92EEa35b5AD3AA5cA7CeB237C6fe9'
+                    address: '0x5945F679e3BcC04759Dd0cE0548066613E7Dd5b3',
+                    donor: '0x5d802Ff0CD64183dd9936794DDf3cB9aB09E0506'
                 }
             }
         }
