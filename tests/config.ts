@@ -11,7 +11,8 @@ const ConfigSchema = z.object({
     SRC_CHAIN_RPC: z.string().url(),
     DST_CHAIN_RPC: z.string().url(),
     SRC_CHAIN_CREATE_FORK: bool.default('true'),
-    DST_CHAIN_CREATE_FORK: bool.default('true')
+    DST_CHAIN_CREATE_FORK: bool.default('true'),
+    MONAD_PRIVATE_KEY: z.string().min(1)
 })
 
 const fromEnv = ConfigSchema.parse(process.env)
@@ -38,7 +39,7 @@ export const config = {
             createFork: true,
             limitOrderProtocol: '0xa31184062Ce11D0dA8551b31142711dDD6123308',
             wrappedNative: '0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c',
-            ownerPrivateKey: '0xf0e7e015755f0037a64529f614181973ada3e9f19e2fb545f85a2aa92c0df967',
+            ownerPrivateKey: fromEnv.MONAD_PRIVATE_KEY,
             tokens: {
                 USDC: {
                     address: '0x5945F679e3BcC04759Dd0cE0548066613E7Dd5b3',
